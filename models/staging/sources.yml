@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw data sources for NYC taxi rides"
+    # IMP: database field name may be the name of our GCP project if working with BigQuery
+    database: udemy-compute-engine-abrar # Video "DE Zoomcamp 4.3.2 - dbt Sources" had name : taxi_rides_ny as he was working locally
+    # IMP: schema name may be the name of our Bigquery dataset name
+    schema: nytaxi # Video had name : prod
+    tables:
+      - name: yellow_tripdata # Must match with our BQ table name
+        description: Raw yellow taxi trip data
+      - name: green_tripdata # Must match with our BQ table name
+        description: Raw green taxi trip data
